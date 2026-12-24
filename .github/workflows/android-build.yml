@@ -33,21 +33,27 @@ jobs:
           cache: true
 
       - name: Configure release signing (optional)
-        if: ${{ secrets.KEYSTORE_JKS_RELEASE != '' }}
         env:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEYSTORE_JKS_RELEASE: ${{ secrets.KEYSTORE_JKS_RELEASE }}
         run: |
-          printf 'keyPassword=%s\nstorePassword=%s\nkeyAlias=%s\n' "$KEY_PASSWORD" "$KEY_STORE_PASSWORD" "$KEY_ALIAS" > ./android/key.properties
-          echo "$KEYSTORE_JKS_RELEASE" | base64 --decode > android/app/release-key.jks
+          if [ -n "$KEYSTORE_JKS_RELEASE" ]; then
+            printf 'keyPassword=%s\nstorePassword=%s\nkeyAlias=%s\n' "$KEY_PASSWORD" "$KEY_STORE_PASSWORD" "$KEY_ALIAS" > ./android/key.properties
+            echo "$KEYSTORE_JKS_RELEASE" | base64 --decode > android/app/release-key.jks
+          else
+            echo "No release keystore secret configured; falling back to debug signing."
+          fi
 
       - name: Turn off analytics
         run: flutter config --no-analytics
 
       - name: Pub Get Packages
         run: flutter pub get
+
+      - name: Generate Localizations
+        run: flutter gen-l10n
 
       - name: Run Audio Unit Tests
         run: flutter test test/audio/logic/ringtones_test.dart
