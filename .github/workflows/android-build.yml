@@ -64,18 +64,23 @@ jobs:
       - name: Build Dev APK
         run: flutter build apk --release --split-per-abi --flavor dev
 
+      - name: List Built APKs
+        run: ls -lh build/app/outputs/flutter-apk/*.apk
+
       - name: Save Prod APK (arm64-v8a)
         uses: actions/upload-artifact@v4
         with:
           name: chrono-prod-arm64
-          path: build/app/outputs/flutter-apk/app-prod-arm64-v8a-release.apk
+          path: build/app/outputs/flutter-apk/*arm64-v8a*prod*.apk
+          if-no-files-found: error
           retention-days: 30
 
       - name: Save Dev APK (arm64-v8a)
         uses: actions/upload-artifact@v4
         with:
           name: chrono-dev-arm64
-          path: build/app/outputs/flutter-apk/app-dev-arm64-v8a-release.apk
+          path: build/app/outputs/flutter-apk/*arm64-v8a*dev*.apk
+          if-no-files-found: error
           retention-days: 30
 
       - name: Save Other ABIs (armeabi-v7a / x86_64)
@@ -83,6 +88,7 @@ jobs:
         with:
           name: chrono-other-abis
           path: |
-            build/app/outputs/flutter-apk/*-armeabi-v7a-release.apk
-            build/app/outputs/flutter-apk/*-x86_64-release.apk
+            build/app/outputs/flutter-apk/*armeabi-v7a*.apk
+            build/app/outputs/flutter-apk/*x86_64*.apk
+          if-no-files-found: error
           retention-days: 30
