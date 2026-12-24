@@ -319,7 +319,7 @@ packages:
     description:
       path: "."
       ref: master
-      resolved-ref: af031177e8cf6ff7cf077ca9cf2bc9fb0e4a76f4
+      resolved-ref: "7ec7fc5dd0d859ed00ef976e23544b485839e3b2"
       url: "https://github.com/vicolo-dev/flex_color_picker"
     source: git
     version: "3.3.0"
