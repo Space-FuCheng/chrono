@@ -1,6 +1,9 @@
 name: Android Build
 
 on:
+  push:
+    branches:
+      - master
   pull_request:
     branches:
       - "*"
@@ -9,16 +12,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-java@v3
+      - uses: actions/setup-java@v4
         with:
-          distribution: 'adopt'
+          distribution: 'temurin'
           java-version: "17"
           cache: 'gradle'
 
@@ -28,14 +32,16 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Create key.properties
+      - name: Configure release signing (optional)
+        if: ${{ secrets.KEYSTORE_JKS_RELEASE != '' }}
+        env:
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_JKS_RELEASE: ${{ secrets.KEYSTORE_JKS_RELEASE }}
         run: |
-          echo keyPassword=\${{ secrets.KEY_PASSWORD }} > ./android/key.properties
-          echo storePassword=\${{ secrets.KEY_STORE_PASSWORD }} >> ./android/key.properties
-          echo keyAlias=\${{ secrets.KEY_ALIAS }} >> ./android/key.properties
-
-      - name: Load key
-        run: echo "${{ secrets.KEYSTORE_JKS_RELEASE }}" | base64 --decode > android/app/release-key.jks
+          printf 'keyPassword=%s\nstorePassword=%s\nkeyAlias=%s\n' "$KEY_PASSWORD" "$KEY_STORE_PASSWORD" "$KEY_ALIAS" > ./android/key.properties
+          echo "$KEYSTORE_JKS_RELEASE" | base64 --decode > android/app/release-key.jks
 
       - name: Turn off analytics
         run: flutter config --no-analytics
@@ -43,13 +49,20 @@ jobs:
       - name: Pub Get Packages
         run: flutter pub get
 
-    
-      - name: Build APK
-        run: flutter build apk --release --split-per-abi --flavor dev
+      - name: Run Audio Unit Tests
+        run: flutter test test/audio/logic/ringtones_test.dart
+
+      - name: Build Prod APK
+        run: flutter build apk --release --flavor prod
+
+      - name: Build Dev APK
+        run: flutter build apk --release --flavor dev
 
       - name: Save APKs to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: APKs
-          path: build/app/outputs/flutter-apk/*.apk
-          retention-days: 3
+          name: chrono-apks
+          path: |
+            build/app/outputs/flutter-apk/app-prod-release.apk
+            build/app/outputs/flutter-apk/app-dev-release.apk
+          retention-days: 30

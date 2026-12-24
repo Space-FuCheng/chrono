@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 
 class SettingAction extends SettingItem {
   void Function(BuildContext context) action;
+  void Function(BuildContext context, SettingAction setting)? actionWithSetting;
 
   SettingAction(
     String name,
     String Function(BuildContext) getLocalizedName,
     this.action, {
+    this.actionWithSetting,
     String Function(BuildContext) getDescription = defaultDescription,
     List<String> searchTags = const [],
     List<EnableConditionParameter> enableConditions = const [],
@@ -18,6 +20,7 @@ class SettingAction extends SettingItem {
   @override
   SettingAction copy() {
     return SettingAction(name, getLocalizedName, action,
+        actionWithSetting: actionWithSetting,
         getDescription: getDescription,
         searchTags: searchTags,
         enableConditions: enableConditions,);

@@ -10,6 +10,7 @@ import 'package:clock_app/alarm/types/schedules/dates_alarm_schedule.dart';
 import 'package:clock_app/alarm/types/schedules/once_alarm_schedule.dart';
 import 'package:clock_app/alarm/types/schedules/range_alarm_schedule.dart';
 import 'package:clock_app/alarm/types/schedules/weekly_alarm_schedule.dart';
+import 'package:clock_app/audio/types/directory_playback_mode.dart';
 import 'package:clock_app/common/types/file_item.dart';
 import 'package:clock_app/common/types/notification_type.dart';
 import 'package:clock_app/common/types/tag.dart';
@@ -79,6 +80,8 @@ class Alarm extends CustomizableListItem {
   String get label => _settings.getSetting("Label").value;
   Type get scheduleType => _settings.getSetting("Type").value;
   FileItem get ringtone => _settings.getSetting("Melody").value;
+  DirectoryPlaybackMode get directoryPlaybackMode =>
+      _settings.getSetting("directory_playback_mode").value;
   bool get shouldStartMelodyAtRandomPos =>
       _settings.getSetting("start_melody_at_random_pos").value;
   bool get vibrate => _settings.getSetting("Vibration").value;

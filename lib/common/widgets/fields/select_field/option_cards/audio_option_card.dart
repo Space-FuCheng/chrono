@@ -1,3 +1,4 @@
+import 'package:clock_app/audio/screens/ringtone_directory_screen.dart';
 import 'package:clock_app/audio/types/ringtone_manager.dart';
 import 'package:clock_app/audio/types/ringtone_player.dart';
 import 'package:clock_app/common/types/file_item.dart';
@@ -101,13 +102,25 @@ class _SelectAudioOptionCardState extends State<SelectAudioOptionCard> {
               const Spacer(),
               IconButton(
                   onPressed: () async {
-                    if(widget.choice.value.type != FileItemType.audio) return;
-                    if (RingtoneManager.lastPlayedRingtoneUri ==
-                        widget.choice.value.uri) {
+                    final FileItem item = widget.choice.value;
+                    if (item.type == FileItemType.directory) {
+                      await RingtonePlayer.stop();
+                      if (context.mounted) {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                RingtoneDirectoryScreen(directory: item),
+                          ),
+                        );
+                      }
+                      return;
+                    }
+                    if (item.type != FileItemType.audio) return;
+                    if (RingtoneManager.lastPlayedRingtoneUri == item.uri) {
                       await RingtonePlayer.stop();
                       _updateIsPlaying();
                     } else {
-                      await RingtonePlayer.playUri(widget.choice.value.uri,
+                      await RingtonePlayer.playUri(item.uri,
                           loopMode: LoopMode.off);
                       _updateIsPlaying();
                     }

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:audio_session/audio_session.dart';
+import 'package:clock_app/audio/types/directory_playback_mode.dart';
 import 'package:clock_app/common/types/file_item.dart';
 import 'package:clock_app/common/types/json.dart';
 import 'package:clock_app/common/types/notification_type.dart';
@@ -43,6 +44,8 @@ class ClockTimer extends CustomizableListItem {
       ? _settings.getSetting("Label").value
       : '${_duration.toString()} timer';
   FileItem get ringtone => _settings.getSetting("Melody").value;
+  DirectoryPlaybackMode get directoryPlaybackMode =>
+      _settings.getSetting("directory_playback_mode").value;
   AndroidAudioUsage get audioChannel =>
       _settings.getSetting("Audio Channel").value;
   bool get vibrate => _settings.getSetting("Vibration").value;

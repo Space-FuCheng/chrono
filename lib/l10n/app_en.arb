@@ -775,5 +775,48 @@
   "arabicNumeral": "Arabic",
   "showDigitalClock": "Show digital clock",
   "backgroundServiceIntervalSetting": "Background service interval",
-  "backgroundServiceIntervalSettingDescription": "Lower interval will help keep the app alive, at the cost of some battery life"
+  "backgroundServiceIntervalSettingDescription": "Lower interval will help keep the app alive, at the cost of some battery life",
+  "directoryPlaybackModeSetting": "Folder Playback Mode",
+  "@directoryPlaybackModeSetting": {},
+  "directoryPlaybackModeSequential": "Sequential",
+  "@directoryPlaybackModeSequential": {},
+  "directoryPlaybackModeSequentialDescription": "Play songs in order and advance to the next song when one finishes",
+  "@directoryPlaybackModeSequentialDescription": {},
+  "directoryPlaybackModeShuffle": "Shuffle",
+  "@directoryPlaybackModeShuffle": {},
+  "directoryPlaybackModeShuffleDescription": "Play songs in random order without repeating until all songs are played",
+  "@directoryPlaybackModeShuffleDescription": {},
+  "viewFolderSongsSetting": "View Folder Songs",
+  "@viewFolderSongsSetting": {},
+  "viewFolderSongsDescription": "Browse and preview audio files in the selected folder",
+  "@viewFolderSongsDescription": {},
+  "folderSongsCount": "{count} songs",
+  "@folderSongsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "folderSongsFilteredCount": "{filtered} of {total} songs",
+  "@folderSongsFilteredCount": {
+    "placeholders": {
+      "filtered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSongsHint": "Search songs...",
+  "@searchSongsHint": {},
+  "noSongsInFolder": "No audio files found in this folder",
+  "@noSongsInFolder": {},
+  "noMatchingSongs": "No matching songs",
+  "@noMatchingSongs": {},
+  "storagePermissionRequired": "Storage or audio permission is required to view songs in this folder",
+  "@storagePermissionRequired": {},
+  "grantPermissionButton": "Grant Permission",
+  "@grantPermissionButton": {}
 }

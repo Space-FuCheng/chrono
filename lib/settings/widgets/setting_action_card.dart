@@ -28,7 +28,13 @@ class _SettingActionCardState<T> extends State<SettingActionCard> {
     Widget inner = Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => widget.setting.action(context),
+        onTap: () {
+          if (widget.setting.actionWithSetting != null) {
+            widget.setting.actionWithSetting!(context, widget.setting);
+          } else {
+            widget.setting.action(context);
+          }
+        },
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(

@@ -1,3 +1,4 @@
+import 'package:clock_app/audio/screens/ringtone_directory_screen.dart';
 import 'package:clock_app/audio/types/ringtone_manager.dart';
 import 'package:clock_app/audio/types/ringtone_player.dart';
 import 'package:clock_app/common/types/file_item.dart';
@@ -57,6 +58,16 @@ class _FileItemCardState extends State<FileItemCard> {
             RingtonePlayer.playUri(widget.fileItem.uri, loopMode: LoopMode.all);
             _updateIsPlaying();
           }
+        } else if (widget.fileItem.type == FileItemType.directory) {
+          await RingtonePlayer.stop();
+          if (context.mounted) {
+            await Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) =>
+                    RingtoneDirectoryScreen(directory: widget.fileItem),
+              ),
+            );
+          }
         }
       },
       child: Padding(
@@ -79,6 +90,11 @@ class _FileItemCardState extends State<FileItemCard> {
                   ),
                 ),
               ),
+              if (widget.fileItem.type == FileItemType.directory)
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: colorScheme.onSurface.withOpacity(0.5),
+                ),
               if (widget.fileItem.isDeletable)
                 CardEditMenu(
                   actions: [
